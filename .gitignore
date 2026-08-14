@@ -1,0 +1,38 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local configuration
+.env
+
+# Generated audio and runtime state
+data/generations/*.wav
+data/generations/*.json
+data/runtime-model-registry/
+data/logs/
+.runtime/
+
+# Model weights / Hugging Face cache (defence in depth)
+*.safetensors
+*.gguf
+*.pth
+*.bin
+.cache/
+huggingface/
+
+# macOS / editors
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+Icon?
+.idea/
+.vscode/
+*.swp
+
+!data/generations/.gitkeep

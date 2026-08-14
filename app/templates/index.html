@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Music3 Local</title>
+  <link rel="stylesheet" href="/static/style.css?v={{ app_version }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LOCAL · APPLE SILICON · MLX</p>
+        <h1>Music3</h1>
+      </div>
+      <div class="status-pill" id="status-pill"><span></span><b>Checking</b></div>
+    </header>
+
+    <section class="model-card panel" aria-labelledby="model-title">
+      <div class="model-heading">
+        <div>
+          <h2 id="model-title">Model</h2>
+          <p id="model-name">ddalcu/MiniMax-Music3-MLX-Serve-8bit</p>
+        </div>
+        <div class="model-actions">
+          <button class="button secondary" id="download-model">Download model</button>
+          <button class="button secondary" id="load-model">Load model</button>
+          <button class="button ghost" id="unload-model">Unload</button>
+        </div>
+      </div>
+      <div class="model-progress hidden" id="model-progress"><div></div></div>
+      <p class="status-message" id="status-message">Inspecting local runtime…</p>
+      <dl class="model-facts">
+        <div><dt>Location</dt><dd id="model-path">—</dd></div>
+        <div><dt>Checkpoint</dt><dd id="disk-usage">—</dd></div>
+        <div><dt>Memory</dt><dd id="memory-usage">—</dd></div>
+        <div><dt>Runtime</dt><dd id="runtime-info">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="workspace">
+      <form id="generation-form" class="composer panel">
+        <label for="prompt">Style / music prompt</label>
+        <textarea id="prompt" name="prompt" rows="7" required maxlength="30000" placeholder="Genre: dream pop. BPM: 104. Key: D major. Luminous and bittersweet, opening intimate before a wide final chorus. Vocals: airy female lead with close harmonies. Arrangement: chorus guitar, warm synth bass, gated drums, and a spacious outro."></textarea>
+
+        <div class="label-row">
+          <label for="lyrics">Lyrics <span>required by Music3</span></label>
+          <button type="button" class="text-button" id="example-button">Use example</button>
+        </div>
+        <textarea id="lyrics" name="lyrics" rows="12" required maxlength="100000" placeholder="[Verse]&#10;Streetlights shimmer on the rain&#10;Your name is humming through the train&#10;&#10;[Chorus]&#10;We turn the night into a flame"></textarea>
+
+        <div class="primary-controls">
+          <label>Duration limit
+            <span class="inline-control"><input id="duration" name="duration_seconds" type="range" min="1" max="360" value="30"><output id="duration-output">30s</output></span>
+          </label>
+        </div>
+
+        <details>
+          <summary>Advanced</summary>
+          <div class="advanced-grid">
+            <label>Seed<input id="seed" name="seed" type="number" min="0" max="9223372036854775807" value="42"></label>
+            <button type="button" class="dice" id="random-seed" aria-label="Choose a random seed">↻ New seed</button>
+            <label>Diffusion steps<input id="steps" name="steps" type="number" min="4" max="100" value="30"></label>
+          </div>
+          <p class="hint">The autoregressive sampler uses fixed top-k 50 and CFG 1.5; diffusion uses fixed CFG 1.7. Music3 exposes no temperature, BPM, key, or language API controls.</p>
+        </details>
+
+        <button class="button generate" id="generate" type="submit">Generate music</button>
+        <div class="job-status hidden" id="job-status" aria-live="polite">
+          <div class="job-line"><strong id="job-stage">Starting</strong><time id="job-elapsed">0:00</time></div>
+          <div class="progress"><div id="job-progress"></div></div>
+          <p id="job-detail"></p>
+        </div>
+        <p class="error hidden" id="error-box" role="alert"></p>
+      </form>
+
+      <aside class="result panel" id="result-panel">
+        <p class="eyebrow">LATEST RESULT</p>
+        <div id="result-empty" class="empty-state">Your generated track will appear here.</div>
+        <div id="result-content" class="hidden"></div>
+      </aside>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading"><h2>History</h2><span id="history-count"></span></div>
+      <div id="history-list" class="history-list"><p class="empty-state">No local generations yet.</p></div>
+    </section>
+
+    <footer>Local only · 127.0.0.1 · WAV and metadata stay on this Mac · v{{ app_version }}</footer>
+  </main>
+  <script src="/static/app.js?v={{ app_version }}" defer></script>
+</body>
+</html>
